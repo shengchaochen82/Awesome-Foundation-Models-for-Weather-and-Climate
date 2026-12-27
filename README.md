@@ -9,10 +9,10 @@
   <a href="#citation">Cite</a>
 </p>
 
-Explore **401 papers** and **73 datasets and benchmarks** for weather forecasting and climate modeling. [Download the CSV](https://raw.githubusercontent.com/shengchaochen82/Awesome-Foundation-Models-for-Weather-and-Climate/main/docs/catalog.csv) to filter by venue, year, publication status or available resources.
+Explore **401 papers** and **74 datasets and benchmarks** for weather forecasting and climate modeling. [Download the CSV](https://raw.githubusercontent.com/shengchaochen82/Awesome-Foundation-Models-for-Weather-and-Climate/main/docs/catalog.csv) to filter by venue, year, publication status or available resources.
 
 <!-- resource-counts -->
-<p align="center"><strong>263</strong> with code &nbsp;·&nbsp; <strong>145</strong> with data &nbsp;·&nbsp; <strong>117</strong> with weights &nbsp;·&nbsp; <strong>27</strong> with inference scripts</p>
+<p align="center"><strong>263</strong> with code &nbsp;·&nbsp; <strong>146</strong> with data &nbsp;·&nbsp; <strong>118</strong> with weights &nbsp;·&nbsp; <strong>27</strong> with inference scripts</p>
 <!-- /resource-counts -->
 
 ## Collection
@@ -23,7 +23,7 @@ Explore **401 papers** and **73 datasets and benchmarks** for weather forecastin
 | **[Forecasting and downscaling](docs/forecasting.md)**<br>136 papers | [Nowcasting](docs/forecasting.md#precipitation-nowcasting) · [Regional forecasts](docs/forecasting.md#regional-weather-and-extreme-events) · [Downscaling](docs/forecasting.md#downscaling-and-ensembles) · [Satellite and solar](docs/forecasting.md#satellite-and-solar-forecasting) · [Ocean and temperature](docs/forecasting.md#ocean-and-temperature-prediction) · [Generative models](docs/forecasting.md#generative-climate-modeling) · [Foundational methods](docs/forecasting.md#foundational-methods) |
 | **[Oceans, ice and hydrology](docs/earth.md)**<br>55 papers | [Global ocean](docs/earth.md#global-ocean-forecasts) · [Marine heatwaves and waves](docs/earth.md#marine-heatwaves-and-waves) · [Sea ice and glaciers](docs/earth.md#sea-ice-and-glaciers) · [Streamflow and floods](docs/earth.md#streamflow-and-floods) · [Land and ecosystems](docs/earth.md#land-surface-and-ecosystems) |
 | **[Applications and evaluation](docs/applications.md)**<br>126 papers | [Weather stations](docs/applications.md#stations-and-adaptation) · [Regional graphs](docs/applications.md#graphs-and-regional-forecasts) · [Extremes](docs/applications.md#extremes-and-forecast-verification) · [Seasonal forecasts](docs/applications.md#seasonal-forecasting-and-climate) · [Energy](docs/applications.md#weather-and-energy) · [Air quality](docs/applications.md#air-quality-and-atmospheric-chemistry) · [Multimodal models](docs/applications.md#multimodal-models-and-weather-reports) · [Climate text](docs/applications.md#climate-text-and-policy) · [Surveys](docs/applications.md#surveys-and-perspectives) |
-| **[Datasets and benchmarks](docs/datasets.md)**<br>73 resources | [Reanalysis](docs/datasets.md#reanalysis-and-climate-simulations) · [Forecasts](docs/datasets.md#weather-and-ocean-forecasts) · [Station data](docs/datasets.md#weather-stations) · [Precipitation](docs/datasets.md#precipitation-and-nowcasting) · [Extremes and land](docs/datasets.md#extreme-events-and-land-surface) · [Climate projections](docs/datasets.md#climate-projections-and-emulation) · [Language and vision](docs/datasets.md#text-and-multimodal-benchmarks) |
+| **[Datasets and benchmarks](docs/datasets.md)**<br>74 resources | [Reanalysis](docs/datasets.md#reanalysis-and-climate-simulations) · [Forecasts](docs/datasets.md#weather-and-ocean-forecasts) · [Station data](docs/datasets.md#weather-stations) · [Precipitation](docs/datasets.md#precipitation-and-nowcasting) · [Extremes and land](docs/datasets.md#extreme-events-and-land-surface) · [Climate projections](docs/datasets.md#climate-projections-and-emulation) · [Language and vision](docs/datasets.md#text-and-multimodal-benchmarks) |
 
 [How to read the tables](#reading-the-tables) · [Suggest a paper](#contributing)
 
