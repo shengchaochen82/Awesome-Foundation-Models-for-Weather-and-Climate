@@ -158,6 +158,28 @@ def main():
     if matches != 1:
         raise ValueError("Missing README summary")
 
+    # Count records, not URLs. An archive can provide several resource types.
+    labels = {
+        "Code": "with code",
+        "Data": "with data",
+        "Weights": "with weights",
+        "Inference": "with inference scripts",
+    }
+    totals = []
+    for column, label in labels.items():
+        index = COLUMNS.index(column)
+        count = sum(bool(row[index]) for row in rows)
+        totals.append(f"<strong>{count}</strong> {label}")
+    summary = " &nbsp;·&nbsp; ".join(totals)
+    text, matches = re.subn(
+        r"<!-- resource-counts -->.*?<!-- /resource-counts -->",
+        f'<!-- resource-counts -->\n<p align="center">{summary}</p>\n<!-- /resource-counts -->',
+        text,
+        flags=re.DOTALL,
+    )
+    if matches != 1:
+        raise ValueError("Expected one resource summary in README")
+
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(COLUMNS)
