@@ -10,6 +10,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+HEADERS = (
+    ["Paper", "Venue", "Year", "Resources"],
+    ["Model", "Paper", "Venue", "Year", "Resources"],
+    ["Dataset", "Paper or documentation", "Venue", "Year", "Resources"],
+)
+ARXIV = re.compile(
+    r"https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})"
+    r"(?:v\d+)?(?:\.pdf)?/?(?:[?#].*)?",
+    re.IGNORECASE,
+)
 COLUMNS = (
     "Year",
     "Topic",
@@ -78,27 +88,57 @@ def publication_status(title, venue):
     return "Published"
 
 
+def reference_keys(row):
+    """Match a published paper with its preprint, including versioned links."""
+    yield "title", " ".join(row[3].casefold().split())
+    for url in (row[6], *row[COLUMNS.index("arXiv")].split(" | ")):
+        if not url:
+            continue
+        preprint = ARXIV.fullmatch(url)
+        if preprint:
+            yield "arXiv", preprint[1]
+        else:
+            yield "reference", url.rstrip("/")
+
+
 def entries(page):
     topic = None
     width = None
-    for number, line in enumerate(page.read_text(encoding="utf-8").splitlines(), 1):
+    lines = enumerate(page.read_text(encoding="utf-8").splitlines(), 1)
+    for number, line in lines:
         if line.startswith("## "):
-            topic = line[3:]
+            topic = line[3:].strip()
             width = None
             previous_year = 9999
-        if not line.startswith("|"):
+        line = line.strip()
+        if not line.startswith("|") and not line.endswith("|"):
             continue
-        cells = [cell.strip() for cell in line.strip("|").split("|")]
-        if cells[-3:] == ["Venue", "Year", "Resources"]:
+        location = f"docs/{page.name}:{number}"
+        if not line.startswith("|") or not line.endswith("|"):
+            raise ValueError(f"Expected a pipe at each end of the row at {location}")
+        cells = [cell.strip() for cell in line[1:-1].split("|")]
+        if cells in HEADERS:
+            if not topic or width is not None:
+                raise ValueError(f"Expected one table per topic at {location}")
             width = len(cells)
+            _, separator = next(lines, (None, ""))
+            parts = separator.strip().split("|")
+            if (
+                len(parts) != width + 2
+                or parts[0]
+                or parts[-1]
+                or not all(
+                    re.fullmatch(r":?-+:?", part.strip()) for part in parts[1:-1]
+                )
+            ):
+                raise ValueError(
+                    f"Expected a {width}-column separator after {location}"
+                )
             continue
-        if all(re.fullmatch(r":?-+:?", cell) for cell in cells):
-            continue
-        location = f"{page.name}:{number}"
-        if not topic or width not in (4, 5) or len(cells) != width:
+        if not width or len(cells) != width or not cells[0]:
             raise ValueError(f"Unexpected table format at {location}")
         paper, venue, year, resources = cells[-4:]
-        ref = LINK.search(paper)
+        ref = LINK.fullmatch(paper)
         if not ref or not venue or not re.fullmatch(r"(?:19|20)\d\d", year):
             raise ValueError(f"Check title, venue and year at {location}")
         if int(year) > previous_year:
@@ -108,7 +148,7 @@ def entries(page):
         title = LINK.sub(r"\1", paper)
         if not name and " · " in title and not title.startswith("Retracted"):
             name, title = title.split(" · ", 1)
-        if venue == "arXiv" and "arxiv.org/abs/" not in ref[2]:
+        if venue == "arXiv" and not ARXIV.fullmatch(ref[2]):
             raise ValueError(f"Check preprint link at {location}")
         if ref[2] in {url for _, url in LINK.findall(resources)}:
             raise ValueError(f"Repeated paper link at {location}")
@@ -132,13 +172,16 @@ def main():
     args = parser.parse_args()
     counts = Counter()
     rows = []
-    seen = set()
+    seen = {}
     for page in sorted(DOCS.glob("*.md")):
         for row in entries(page):
-            key = row[6].rstrip("/")
-            if key in seen:
-                raise ValueError(f"Duplicate reference in {page.name}: {key}")
-            seen.add(key)
+            for key in dict.fromkeys(reference_keys(row)):
+                if key in seen:
+                    kind, value = key
+                    raise ValueError(
+                        f"Duplicate {kind} in {seen[key]} and {page.name}: {value}"
+                    )
+                seen[key] = page.name
             counts[page.name] += 1
             rows.append(row)
 

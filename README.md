@@ -12,7 +12,7 @@
 Explore **401 papers** and **74 datasets and benchmarks** for weather forecasting and climate modeling. [Download the CSV](https://raw.githubusercontent.com/shengchaochen82/Awesome-Foundation-Models-for-Weather-and-Climate/main/docs/catalog.csv) to filter by venue, year, publication status or available resources.
 
 <!-- resource-counts -->
-<p align="center"><strong>263</strong> with code &nbsp;·&nbsp; <strong>146</strong> with data &nbsp;·&nbsp; <strong>118</strong> with weights &nbsp;·&nbsp; <strong>27</strong> with inference scripts</p>
+<p align="center"><strong>264</strong> with code &nbsp;·&nbsp; <strong>146</strong> with data &nbsp;·&nbsp; <strong>118</strong> with weights &nbsp;·&nbsp; <strong>28</strong> with inference scripts</p>
 <!-- /resource-counts -->
 
 ## Collection
@@ -85,6 +85,8 @@ Compare [atmosphere and ocean emulators](docs/models.md#climate-and-coupled-eart
 
 <details>
 <summary>Update the collection in a pull request</summary>
+
+The [catalog check](https://github.com/shengchaochen82/Awesome-Foundation-Models-for-Weather-and-Climate/actions/workflows/catalog.yml) runs on pull requests and pushes to `main`. It checks table formatting, year order, duplicate titles and references, and whether the CSV and README counts match the topic pages.
 
 1. Add the paper to the closest topic in descending year order. If a preprint now has a published version, update its existing row.
 2. Link the title to the publication. Add official code, data or weights where available and label third-party resources.
